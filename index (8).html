@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1530">
+<title>Cheska, would you play chess with me? ♟️</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E♟️%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#e6c36a;--cream:#f6ead0;--navy:#0d1530;--serif:'Cormorant Garamond',Georgia,'Palatino Linotype',serif;--hand:'Caveat','Bradley Hand',cursive}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{font-family:var(--serif);color:var(--cream);min-height:100svh;overflow-x:hidden;
+background:conic-gradient(rgba(255,255,255,.035) 25%,transparent 0 50%,rgba(255,255,255,.035) 0 75%,transparent 0) 0 0/84px 84px,radial-gradient(ellipse at 50% 0,#27407c,transparent 60%),linear-gradient(#0d1530,#101c3d 60%,#1a1a3a) fixed}
+.fl{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.fl i{position:absolute;font-style:normal;color:var(--gold);opacity:.13;animation:fl var(--t) ease-in-out var(--d) infinite alternate}
+@keyframes fl{to{transform:translate(var(--x),-60px) rotate(var(--r))}}
+main{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(30px + env(safe-area-inset-top,0px)) 18px calc(30px + env(safe-area-inset-bottom,0px))}
+.card{width:min(480px,100%);padding:1.8rem 1.4rem;text-align:center;border-radius:26px;background:rgba(18,30,66,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+border:1px solid rgba(230,195,106,.45);box-shadow:0 30px 60px -24px #000,inset 0 0 0 5px rgba(13,21,48,.6),inset 0 0 0 6px rgba(230,195,106,.2);animation:in .8s cubic-bezier(.2,1,.3,1)}
+@keyframes in{from{opacity:0;transform:translateY(24px) scale(.97)}}
+h1,h2{font-family:var(--serif);font-weight:700;color:var(--gold);line-height:1.1;text-shadow:0 0 28px rgba(230,195,106,.35)}
+h1{font-size:clamp(2.3rem,10vw,3.4rem)}h2{font-size:clamp(1.7rem,7vw,2.4rem);margin-bottom:.6rem}
+p{font-size:1.25rem;line-height:1.5;margin-bottom:.8rem}.sm{font-size:1rem;opacity:.75}.big{font-size:3.4rem;line-height:1}
+.btn{display:block;width:100%;margin:.7rem 0;padding:.85em 1.2em;border-radius:999px;font:700 1.25rem var(--serif);letter-spacing:.03em;cursor:pointer;border:0;color:#1a1530;
+background:linear-gradient(#f4dc95,#d9a93b);box-shadow:0 8px 22px -6px rgba(230,195,106,.55),inset 0 1px 0 #fff;transition:transform .3s}
+.btn:hover{transform:translateY(-3px)}.btn:active{transform:scale(.97)}.btn:focus-visible,.sq:focus-visible,.env:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn.alt{background:transparent;color:var(--gold);box-shadow:inset 0 0 0 1.5px rgba(230,195,106,.6)}.btn:disabled{opacity:.6}
+textarea{width:100%;min-height:80px;margin:.4rem 0;padding:.8rem;border-radius:14px;border:1.5px solid rgba(230,195,106,.5);background:rgba(255,255,255,.08);color:var(--cream);font:1.1rem var(--serif)}
+.bd{display:grid;grid-template-columns:repeat(8,1fr);width:min(100%,400px);margin:.8rem auto;border-radius:10px;overflow:hidden;box-shadow:0 14px 30px -10px #000,0 0 0 4px #3a2f1a,0 0 0 5px var(--gold)}
+.sq{aspect-ratio:1;border:0;padding:0;display:flex;align-items:center;justify-content:center;background:#f0dfba;cursor:pointer;position:relative}.sq.d{background:#4c5f86}
+.sq.s{box-shadow:inset 0 0 0 4px var(--gold);background:#f9e9a8}.sq.d.s{background:#8b86a0}
+.pc{font-style:normal;font-size:min(9.4vw,40px);line-height:1;transition:transform .2s}
+.pc.w{color:#fffaf0;text-shadow:0 0 2px #000,0 0 2px #000,0 1px 3px rgba(0,0,0,.8)}.pc.b{color:#15151f;text-shadow:0 1px 0 rgba(255,255,255,.25)}.s .pc{transform:scale(1.18)}
+#fb{min-height:1.5em;font-weight:700;color:var(--gold)}
+.env{position:relative;display:block;width:min(270px,76%);height:176px;margin:1rem auto;cursor:pointer;background:none;border:0;padding:0}
+.eb{position:absolute;inset:0;border-radius:8px;background:linear-gradient(160deg,#f4dc95,#c99a2e);box-shadow:0 14px 28px -10px #000}
+.ef{position:absolute;left:0;right:0;top:0;height:60%;background:linear-gradient(#e6c36a,#b88a22);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform 1s,z-index 0s .5s;z-index:3}
+.env.open .ef{transform:rotateX(180deg);z-index:0}.seal{position:absolute;left:50%;top:46%;margin:-16px;z-index:4;font-size:30px;transition:opacity .5s}.env.open .seal{opacity:0}
+.paper{max-height:0;opacity:0;overflow:hidden;transition:max-height 2.6s,opacity 1.6s .4s;background:repeating-linear-gradient(#fffaf0 0 31px,#e9dcc0 31px 32px);border-radius:6px 20px 20px 6px;color:#2a2238;text-align:left}
+.paper.open{max-height:2200px;opacity:1;margin-bottom:1rem}.paper div{padding:.9rem 1rem .4rem 1.4rem;font:500 1.4rem/32px var(--hand)}.paper p{font:inherit;margin-bottom:32px}
+.tt{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top,0px));z-index:30;width:min(90vw,380px);transform:translate(-50%,-20px);opacity:0;pointer-events:none;padding:.7rem 1rem;border-radius:16px;background:var(--cream);color:#1a1530;text-align:center;font-weight:700;transition:all .5s}.tt.show{opacity:1;transform:translate(-50%,0)}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:50}
+@media (prefers-reduced-motion:reduce){.fl i,.card{animation:none}}
+</style>
+</head>
+<body>
+<div class="fl" id="fl" aria-hidden="true"></div>
+<main><div class="card" id="c"></div></main>
+<div class="tt" id="tt" role="status"></div>
+<canvas id="cv" aria-hidden="true"></canvas>
+<script>
+(function(){
+'use strict';
+const NAME='Cheska Hewe',FROM='';/* FROM = imong ngalan, para sa sulat */
+const FORM='mrpkolqo';/* https://formspree.io/f/mrpkolqo */
+const $=id=>document.getElementById(id),c=$('c'),R=Math.random,V='\uFE0E';
+const G={K:'♚',Q:'♛',R:'♜',B:'♝',N:'♞',P:'♟'};
+$('fl').innerHTML=Array.from({length:16},(_,i)=>`<i style="left:${R()*96}%;top:${R()*92}%;font-size:${30+R()*50}px;--t:${7+R()*7}s;--d:-${R()*8}s;--x:${(R()-.5)*80}px;--r:${(R()-.5)*50}deg">${Object.values(G)[i%6]+V}</i>`).join('');
+let tt;function toast(m){const t=$('tt');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3200)}
+function view(h){c.innerHTML=h;c.style.animation='none';void c.offsetWidth;c.style.animation='';scrollTo(0,0)}
+function send(o){return fetch('https://formspree.io/f/'+FORM,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.assign({name:NAME},o))}).then(r=>{if(!r.ok)throw 0})}
+/* screens */
+function intro(){view(`<div class="big">♟️</div><h1>Hi, Cheska.</h1><p>Naay gusto ko ipangutana nimo. Pero una, gamay nga dula ta.</p><p class="sm">Cheska… Chess-ka. Coincidence ra ni? 😏</p><button class="btn" id="go">Sige, unsa man?</button>`);$('go').onclick=ask}
+function ask(){view(`<div class="big">♞</div><h1>Would you play chess with me?</h1><p class="sm">Ikaw bahala sa tubag. Kung mo-Yes ka, mapadala ang imong “Yes” ngadto sa naghimo niini.</p><button class="btn" id="y">Yes ♟️</button><button class="btn alt" id="n">Maybe later</button>`);
+$('y').onclick=yes;$('n').onclick=()=>{view(`<div class="big">🕊️</div><h2>Okay ra gyud.</h2><p>Walay pressure, Cheska. Naa ra ni dinhi kung ready ka na.</p><button class="btn alt" id="bk">Balik sa pangutana</button>`);$('bk').onclick=ask}}
+function yes(){confetti();view(`<div class="big">♛</div><h1>YES! ♟️</h1><p>Salamat, Cheska. Gipadala na nako ang imong tubag. 💛</p><p class="sm" id="st">Gipadala…</p><p>Kanus-a ka free? <span class="sm">(dili kinahanglan)</span></p><textarea id="ft" maxlength="300" placeholder="Pananglitan: Sabado sa gabii…" aria-label="Kanus-a ka free"></textarea><button class="btn alt" id="sf">Ipadala ang oras</button><button class="btn" id="nx">Practice una ta ➜</button>`);
+send({answer:'YES ♟️',_subject:'Si Cheska miingon og YES sa chess ♟️'}).then(()=>{$('st').textContent='Napadala na ✓'}).catch(()=>{$('st').textContent='Wala mapadala. Sulayi pag-usab sa ulahi.'});
+$('sf').onclick=()=>{const t=$('ft').value.trim();if(!t)return toast('Isulat una kung kanus-a 🙂');send({free_time:t,_subject:'Kanus-a free si Cheska ♟️'}).then(()=>{$('sf').textContent='Napadala na ✓';$('sf').disabled=true}).catch(()=>toast('Wala mapadala. I-tap pag-usab.'))};
+$('nx').onclick=()=>puzzle(0)}
+/* chess puzzles */
+const PZ=[{h:'Puti ang mo-una. Checkmate sa usa ka lakang!',pos:{a1:'wR',g1:'wK',f2:'wP',g2:'wP',h2:'wP',g8:'bK',f7:'bP',g7:'bP',h7:'bP'},a:['a1','a8'],ok:'Back-rank mate! Kuyaw ka. ♛'},
+{h:'Puti gihapon. Mate sa usa ka lakang!',pos:{a7:'wR',b1:'wR',h1:'wK',g8:'bK'},a:['b1','b8'],ok:'Ladder mate! Ikaw gyud. ♜'}];
+function board(p){let h='<div class="bd">';for(let r=8;r>=1;r--)for(let f=0;f<8;f++){const q='abcdefgh'[f]+r,x=p[q];h+=`<button class="sq${(f+r)%2?' d':''}" data-q="${q}" aria-label="${q}">${x?`<i class="pc ${x[0]}">${G[x[1]]+V}</i>`:''}</button>`}return h+'</div>'}
+function puzzle(n){if(n>=PZ.length)return letter();const z=PZ[n],pos={...z.pos};let sel=null,done=0;
+view(`<h2>Puzzle ${n+1}/${PZ.length} ♟️</h2><p>${z.h}</p><p class="sm">I-tap ang piraso, dayon ang kuwadrado kung asa moadto.</p><div id="bw">${board(pos)}</div><p id="fb"></p><button class="btn" id="nx" style="display:none">Sunod ➜</button>`);
+const wire=()=>$('bw').querySelectorAll('.sq').forEach(s=>s.onclick=()=>{if(done)return;const q=s.dataset.q;
+if(!sel){if(pos[q]&&pos[q][0]==='w'){sel=q;s.classList.add('s')}return}
+if(q===sel){sel=null;s.classList.remove('s');return}
+if(pos[q]&&pos[q][0]==='w'){$('bw').querySelectorAll('.s').forEach(e=>e.classList.remove('s'));sel=q;s.classList.add('s');return}
+if(sel===z.a[0]&&q===z.a[1]){pos[q]=pos[sel];delete pos[sel];done=1;$('bw').innerHTML=board(pos);$('fb').textContent='Checkmate! '+z.ok;confetti();$('nx').style.display='block'}
+else{$('bw').querySelectorAll('.s').forEach(e=>e.classList.remove('s'));sel=null;$('fb').textContent='Hmm, hapit na! Sulayi pag-usab. 🤔'}});
+wire();$('nx').onclick=()=>puzzle(n+1)}
+/* letter */
+function letter(){view(`<h2>Usa ka gamay nga sulat ♟️</h2><button class="env" id="env" aria-label="Ablihi ang sobre"><div class="eb"></div><div class="seal">♞</div><div class="ef"></div></button><p class="sm" id="eh">I-tap ang sobre</p>
+<div class="paper" id="pp"><div><p>Hi Cheska,</p><p>I made this for you para makig-dula ka nako. ♟️</p><p>Honestly, mas sayon para nako ang pag-code kaysa pagsulti, mao nga website ang gihimo nako. HAHAHA.</p>
+<p>Dili ko expert sa chess, pero gusto ko nga makig-dula nimo, bisan kanus-a lang ka ready. Hinay-hinay ra, walay pressure. Kung mudaog ka, okay ra, ikaw ang champion. 😌</p>
+<p>Kung miingon ka og “yes”, makadawat kog notification. Kung “not now”, okay ra pud, walay kasuko. Salamat gihapon for taking the time to open this. 💛</p><p>— ${FROM||'Ang naghimo niini'} ♟️</p></div></div>
+<div id="end" style="display:none"><button class="btn alt" id="pa">Balik sa sinugdan 🔁</button></div>`);
+$('env').onclick=()=>{const e=$('env');if(e.classList.contains('open'))return;e.classList.add('open');$('eh').textContent='';confetti();
+setTimeout(()=>{$('pp').classList.add('open');$('pp').scrollIntoView({behavior:'smooth',block:'center'})},900);setTimeout(()=>{$('end').style.display='block';$('end').scrollIntoView({behavior:'smooth',block:'end'})},4600)};$('pa').onclick=intro}
+/* confetti of chess pieces */
+const cv=$('cv'),cx=cv.getContext('2d');let K=[],run=0;
+function confetti(){const W=cv.width=innerWidth,H=cv.height=innerHeight;for(let i=0;i<34;i++)K.push({x:W/2,y:H*.4,vx:(R()-.5)*12,vy:-R()*11-2,r:R()*6,vr:(R()-.5)*.3,g:Object.values(G)[i%6]+V,s:18+R()*18,l:1});if(!run){run=1;fr()}}
+function fr(){cx.clearRect(0,0,cv.width,cv.height);K=K.filter(p=>p.l>0);K.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.3;p.r+=p.vr;p.l-=.012;cx.save();cx.globalAlpha=Math.max(p.l,0);cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle='#e6c36a';cx.font=p.s+'px serif';cx.textAlign='center';cx.fillText(p.g,0,0);cx.restore()});K.length?requestAnimationFrame(fr):(run=0,cx.clearRect(0,0,cv.width,cv.height))}
+intro();
+})();
+</script>
+</body>
+</html>
